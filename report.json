@@ -1,0 +1,66 @@
+{
+  "summary": {
+    "total_dependency_issues": 5,
+    "critical": 1,
+    "high": 2,
+    "medium": 1,
+    "low": 1
+  },
+  "details": [
+    {
+      "id": 1,
+      "file": "input.py",
+      "dependency": "PyJWT (jwt)",
+      "version": "unknown",
+      "line_numbers": [16, 17],
+      "risk_explanation": "Token decoding is performed with signature verification disabled (options={'verify_signature': False}). This allows attacker-supplied tokens to be trusted and leads to authentication/authorization bypass.",
+      "mitigation_strategy": "Require a verification key and explicit algorithms for jwt.decode; if verification key is not provided, return untrusted claims only and never use them for auth. Document and fail closed for verification use-cases.",
+      "original_usage": "return jwt.decode(token, options={\"verify_signature\": False})",
+      "updated_usage": "def parse_token(token, key=None, algorithms=None): ... (verify with key; otherwise return {'untrusted': True, 'claims': ...})"
+    },
+    {
+      "id": 2,
+      "file": "input.py",
+      "dependency": "requests",
+      "version": "unknown",
+      "line_numbers": [13, 14],
+      "risk_explanation": "HTTP client calls disable TLS certificate verification (verify=False). This makes the app vulnerable to man-in-the-middle attacks when fetching remote resources.",
+      "mitigation_strategy": "Enable TLS verification by default, add a sensible timeout, validate URL schemes, and only allow skipping verification via an explicit environment flag for testing. Log any insecure override.",
+      "original_usage": "requests.get(url, verify=False).text",
+      "updated_usage": "requests.get(url, timeout=..., verify=True).raise_for_status() with URL validation and INSECURE_SKIP_VERIFY opt-in"
+    },
+    {
+      "id": 3,
+      "file": "input.py",
+      "dependency": "pickle (stdlib)",
+      "version": "stdlib",
+      "line_numbers": [19, 21],
+      "risk_explanation": "Pickle was used to serialize user-supplied/uploaded data. Unpickling attacker-controlled data can result in arbitrary code execution.",
+      "mitigation_strategy": "Avoid pickle for caching untrusted data. Write raw bytes for binary uploads and use JSON for structured data. Restrict file permissions on created cache files.",
+      "original_usage": "pickle.dump(obj, f)",
+      "updated_usage": "write bytes directly or json.dump(obj, f); return path to cached file"
+    },
+    {
+      "id": 4,
+      "file": "input.py",
+      "dependency": "Flask (dev server)",
+      "version": "unknown",
+      "line_numbers": [29, 30],
+      "risk_explanation": "Using the Flask development server in production or binding it to 0.0.0.0 by mistake can expose the app. Running with debug=True leaks sensitive info.",
+      "mitigation_strategy": "Bind to localhost by default, disable debug mode by default, and recommend running behind a production WSGI server (gunicorn).",
+      "original_usage": "app.run()",
+      "updated_usage": "app.run(host=\"127.0.0.1\", debug=False) and provide Docker/gunicorn deployment guidance"
+    },
+    {
+      "id": 5,
+      "file": "input.py",
+      "dependency": "PyYAML (yaml)",
+      "version": "unknown",
+      "line_numbers": [9, 11],
+      "risk_explanation": "Using YAML loaders that can construct arbitrary Python objects can lead to code execution if untrusted YAML is loaded. While the original used FullLoader, safer APIs exist.",
+      "mitigation_strategy": "Use yaml.safe_load and validate the resulting structure. Reject unexpected types.",
+      "original_usage": "yaml.load(..., Loader=yaml.FullLoader)",
+      "updated_usage": "yaml.safe_load(...) with post-validation"
+    }
+  ]
+}
