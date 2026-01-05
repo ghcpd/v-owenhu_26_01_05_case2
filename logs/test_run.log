@@ -1,0 +1,61 @@
+[2026-01-05 16:06:53.269] File: input_backup.py
+Command: app_definition
+Exit Code: 0
+Output:
+Flask app found in code
+Status: PASSED
+--------------------------------------------------------------------------------
+
+[2026-01-05 16:06:53.269] File: input_backup.py
+Command: vulnerability_check
+Exit Code: 0
+Output:
+Found 3 vulnerabilities
+Status: PASSED
+--------------------------------------------------------------------------------
+
+[2026-01-05 16:06:53.270] File: input.py
+Command: app_instantiation
+Exit Code: 0
+Output:
+Flask app created successfully
+Status: PASSED
+--------------------------------------------------------------------------------
+
+[2026-01-05 16:06:53.271] File: input.py
+Command: security_fixes_check
+Exit Code: 0
+Output:
+All 4 fixes applied
+Status: PASSED
+--------------------------------------------------------------------------------
+
+[2026-01-05 16:06:53.271] File: input.py
+Command: functions_check
+Exit Code: 0
+Output:
+All 4 functions available
+Status: PASSED
+--------------------------------------------------------------------------------
+
+[2026-01-05 16:06:53.271] File: input.py
+Command: logging_check
+Exit Code: 0
+Output:
+Logger configured
+Status: PASSED
+--------------------------------------------------------------------------------
+
+[2026-01-05 16:06:53.272] File: summary
+Command: test_execution
+Exit Code: 0
+Output:
+{
+  "total_tests": 16,
+  "passed": 16,
+  "failed": 0,
+  "environment": "windows"
+}
+Status: TEST PASSED
+--------------------------------------------------------------------------------
+
