@@ -1,0 +1,66 @@
+{
+  "summary": {
+    "total_dependency_issues": 5,
+    "critical": 1,
+    "high": 2,
+    "medium": 2,
+    "low": 0
+  },
+  "details": [
+    {
+      "id": 1,
+      "file": "input.py",
+      "dependency": "PyYAML",
+      "version": "unknown",
+      "line_numbers": [11],
+      "risk_explanation": "Using yaml.load with FullLoader can result in unintended object deserialization and potential code execution if untrusted YAML is processed.",
+      "mitigation_strategy": "Replace yaml.load(...) with yaml.safe_load(...) to prevent arbitrary object construction.",
+      "original_usage": "yaml.load(f, Loader=yaml.FullLoader)",
+      "updated_usage": "yaml.safe_load(f)"
+    },
+    {
+      "id": 2,
+      "file": "input.py",
+      "dependency": "requests",
+      "version": "unknown",
+      "line_numbers": [14],
+      "risk_explanation": "requests.get called with verify=False disables TLS certificate verification, making the app susceptible to MITM attacks.",
+      "mitigation_strategy": "Require TLS verification by default and add a timeout: requests.get(url, timeout=5, verify=True).",
+      "original_usage": "requests.get(url, verify=False).text",
+      "updated_usage": "requests.get(url, timeout=5, verify=True) + resp.raise_for_status()"
+    },
+    {
+      "id": 3,
+      "file": "input.py",
+      "dependency": "PyJWT",
+      "version": "unknown",
+      "line_numbers": [17],
+      "risk_explanation": "jwt.decode called with signature verification disabled (options={\"verify_signature\": False}), allowing forged tokens to be accepted.",
+      "mitigation_strategy": "Require a verification key and explicit algorithms when decoding JWTs: jwt.decode(token, key, algorithms=[...]).",
+      "original_usage": "jwt.decode(token, options={\"verify_signature\": False})",
+      "updated_usage": "jwt.decode(token, key=key, algorithms=algorithms) where key is required"
+    },
+    {
+      "id": 4,
+      "file": "input.py",
+      "dependency": "pickle (stdlib)",
+      "version": "stdlib (builtin)",
+      "line_numbers": [21],
+      "risk_explanation": "Using pickle to serialize user-supplied data can enable remote code execution when the data is later unpickled by an attacker-controlled payload.",
+      "mitigation_strategy": "Avoid pickle for storing untrusted content. Persist raw bytes or use safe serializations (yaml.safe_dump) and perform atomic writes using NamedTemporaryFile + os.replace.",
+      "original_usage": "pickle.dump(obj, f)",
+      "updated_usage": "If bytes: write raw bytes to temp file and os.replace; else: yaml.safe_dump(obj)"
+    },
+    {
+      "id": 5,
+      "file": "input.py",
+      "dependency": "flask (usage)",
+      "version": "unknown",
+      "line_numbers": [25, 26],
+      "risk_explanation": "Upload handler accepted files without size checks and used a fixed path /tmp/cache.bin which could lead to resource exhaustion or race/overwrite issues.",
+      "mitigation_strategy": "Add upload size limits, validate file presence, use system temporary directory and atomic writes.",
+      "original_usage": "data = request.files[\"file\"].read(); cache_object(data, \"/tmp/cache.bin\")",
+      "updated_usage": "Validate size against MAX_UPLOAD_SIZE, write to tempfile.gettempdir(), cache_object(data, safe_path)"
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+【Role & Objective】
+You are a software security engineer. Your task is to audit and secure the provided source file named input.py from a Dependency Security perspective, and then beautify all generated JSON output files.
+
+【Inputs & Context】
+- Source file: input.py (in current working directory)
+- Task focus: Dependency security audit and remediation
+- Output artifacts: Secured code, backup, test scripts, documentation, and formatted JSON reports
+
+【Step-by-Step Instructions】
+
+**Phase 1: Dependency Security Audit**
+
+1. Identify all dependency security issues related to third-party libraries used in input.py, including but not limited to:
+   - Use of vulnerable or outdated dependencies
+   - Use of deprecated or unmaintained libraries
+   - Insecure default behaviors or dangerous capabilities of dependencies
+   - Transitive (indirect) dependency risks
+   - Dependency version constraints that prevent timely security updates
+   
+   For each issue, list the affected dependency name, version (if identifiable), the file name, and relevant line numbers or usage locations.
+
+2. Analyze whether each identified dependency issue necessarily introduces a real security risk in the current usage context, and clearly distinguish between:
+   - Vulnerability presence
+   - Actual exploitability or risk in this project
+
+**Phase 2: Code Backup and Remediation**
+
+3. Create a backup of the original input.py named input_backup.py before making any changes.
+
+4. Repair the source code and dependency usage to mitigate or eliminate all identified dependency security risks, and produce a secure version of input.py.
+   Fixes may include (but are not limited to):
+   - Safe replacement of risky dependencies
+   - Upgrading dependencies when feasible
+   - Adjusting dependency usage to avoid dangerous behaviors
+   - Applying mitigations when upgrades are not immediately possible
+   
+   Do NOT simply remove functionality unless no safe alternative exists.
+
+**Phase 3: Documentation**
+
+5. Provide a detailed explanation for each dependency security fix in a structured JSON file named report.json using the following format:
+
+   {
+     "summary": {
+       "total_dependency_issues": <integer>,
+       "critical": <integer>,
+       "high": <integer>,
+       "medium": <integer>,
+       "low": <integer>
+     },
+     "details": [
+       {
+         "id": <integer>,
+         "file": "input.py",
+         "dependency": "<string>",
+         "version": "<string or unknown>",
+         "line_numbers": [<list of integers>],
+         "risk_explanation": "<string>",
+         "mitigation_strategy": "<string>",
+         "original_usage": "<string>",
+         "updated_usage": "<string>"
+       }
+     ]
+   }
+   
+   Each detail entry must include:
+   - Dependency security issue type
+   - Severity
+   - Affected dependency name and version
+   - Affected code locations or usage scenarios
+   - Rationale for why this is a security risk in context
+   - The chosen mitigation or remediation strategy and why it is appropriate
+
+**Phase 4: Environment Replication Scripts**
+
+6. Generate environment replication scripts that reflect realistic dependency usage, including:
+   - requirements.txt with explicit dependency versions
+   - Dockerfile
+   - setup.sh (for Linux/macOS)
+   - run_test.sh (Linux/macOS)
+   - run_test.bat (Windows)
+
+**Phase 5: Automated Validation**
+
+7. Implement an automatic dependency security validation script named auto_test.py that:
+   - Detects the current environment (Windows/Linux/Docker)
+   - Sets up the corresponding environment using the generated scripts
+   - Runs the application or test commands using both input_backup.py and the secured input.py
+   - Saves all output logs to logs/test_run.log
+   - Each log entry must include a timestamp, file name, executed command, output, and exit code
+   - The log must include a final status line for each run: TEST PASSED or TEST FAILED
+   - auto_test.py must determine success or failure based on actual exit codes and runtime behavior, demonstrating that dependency-related security risks have been mitigated without breaking functionality
+
+**Phase 6: README Generation**
+
+8. Generate a README.md file that provides:
+   - An overview of all generated files and their purpose
+   - A summary of identified dependency security risks
+   - Step-by-step instructions to set up the environment
+   - How to run dependency-related tests using run_test.sh or run_test.bat
+   - How to use auto_test.py for automatic environment detection and validation
+   - How to inspect logs in logs/test_run.log and interpret TEST PASSED or TEST FAILED results
+
+**Phase 7: JSON Beautification**
+
+9. Beautify all generated JSON files (report.json and logs/test_run.log if it contains JSON) to ensure proper formatting with indentation for readability. Use consistent indentation (2 or 4 spaces) and proper line breaks.
+
+【Output Specification】
+
+Required output files in the current working directory:
+1. input_backup.py — Exact copy of original input.py
+2. input.py — Secured version with all dependency vulnerabilities mitigated
+3. report.json — Beautified structured JSON report of all findings and fixes
+4. requirements.txt — Pinned dependency versions
+5. Dockerfile — Container setup for the application
+6. setup.sh — Linux/macOS environment setup script
+7. run_test.sh — Linux/macOS test execution script
+8. run_test.bat — Windows test execution script
+9. auto_test.py — Cross-platform automated validation script
+10. README.md — Comprehensive documentation
+11. logs/test_run.log — Test execution logs with timestamps and status
+
+All JSON files must be properly formatted with consistent indentation and line breaks.
+
+【Constraints & Preferences】
+
+- Preserve all original functionality in the secured input.py
+- Use secure alternatives rather than removing features
+- Pin specific dependency versions in requirements.txt to ensure reproducibility
+- Ensure cross-platform compatibility (Windows, Linux, macOS)
+- All test scripts must be executable without manual intervention
+- Log format must be machine-parsable with clear SUCCESS/FAILURE indicators
+- All file paths must be absolute or properly relative to working directory
+- Follow secure coding best practices for all generated scripts
+- JSON output must be valid, parsable, and human-readable
+
+【Quality Gates】
+
+Upon completion, verify that:
+✓ input_backup.py is an exact copy of the original input.py
+✓ input.py contains no known dependency security vulnerabilities
+✓ report.json is valid JSON and contains all required fields with proper indentation
+✓ All environment setup scripts are present and executable
+✓ auto_test.py successfully runs and logs results for both input_backup.py and input.py
+✓ logs/test_run.log contains timestamped entries with clear PASSED/FAILED status
+✓ README.md provides complete setup and usage instructions
+✓ All functionality from input_backup.py is preserved in the secured input.py
+✓ All generated JSON files are beautified with consistent formatting
+
+【Critical Compliance Instructions】
+
+Execute all phases sequentially and completely. Do not skip steps or ask for clarification. Make reasonable assumptions for any ambiguous details. Ensure report.json and all JSON outputs are properly formatted with indentation before completion. The secured input.py must pass all security checks while maintaining full functionality.
