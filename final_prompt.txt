@@ -1,0 +1,169 @@
+【Role & Objective】
+You are a software security engineer. Your task is to audit and secure the provided source file named input.py from a Dependency Security perspective, and validate the fixes using non-environment-setup methods.
+
+【Inputs & Context】
+- Source file: input.py (to be audited and secured)
+- Working directory: current workspace
+- Output files to generate: input_backup.py, report.json, requirements.txt, Dockerfile, setup.sh, run_test.sh, run_test.bat, auto_test.py, static_dependency_test.py, README.md, logs/test_run.log
+
+【Step-by-Step Instructions】
+
+1. Create a backup of the original input.py named input_backup.py before making any changes.
+
+2. Identify all dependency security issues related to third-party libraries used in input.py, including:
+   - Use of vulnerable or outdated dependencies
+   - Use of deprecated or unmaintained libraries
+   - Insecure default behaviors or dangerous capabilities of dependencies
+   - Transitive (indirect) dependency risks
+   - Dependency version constraints that prevent timely security updates
+   
+   For each issue, list the affected dependency name, version (if identifiable), the file name, and relevant line numbers or usage locations.
+
+3. Analyze whether each identified dependency issue necessarily introduces a real security risk in the current usage context, and clearly distinguish between:
+   - Vulnerability presence
+   - Actual exploitability or risk in this project
+
+4. Repair the source code and dependency usage to mitigate or eliminate all identified dependency security risks, and produce a secure version of input.py. Fixes may include (but are not limited to):
+   - Safe replacement of risky dependencies
+   - Upgrading dependencies when feasible
+   - Adjusting dependency usage to avoid dangerous behaviors
+   - Applying mitigations when upgrades are not immediately possible
+   
+   Do NOT simply remove functionality unless no safe alternative exists.
+
+5. Provide a detailed explanation for each dependency security fix and save this information in a structured JSON file named report.json using the following format:
+   ```json
+   {
+     "summary": {
+       "total_dependency_issues": <integer>,
+       "critical": <integer>,
+       "high": <integer>,
+       "medium": <integer>,
+       "low": <integer>
+     },
+     "details": [
+       {
+         "id": <integer>,
+         "file": "input.py",
+         "dependency": "<string>",
+         "version": "<string or unknown>",
+         "line_numbers": [<list of integers>],
+         "risk_explanation": "<string>",
+         "mitigation_strategy": "<string>",
+         "original_usage": "<string>",
+         "updated_usage": "<string>"
+       }
+     ]
+   }
+   ```
+
+6. Generate environment replication scripts that reflect realistic dependency usage:
+   - requirements.txt with explicit dependency versions
+   - Dockerfile
+   - setup.sh (for Linux/macOS)
+   - run_test.sh (Linux/macOS)
+   - run_test.bat (Windows)
+
+7. Implement an automatic dependency security validation script named auto_test.py that:
+   - Detects the current environment (Windows/Linux/Docker)
+   - Sets up the corresponding environment using the generated scripts
+   - Runs the application or test commands using both input_backup.py and the secured input.py
+   - Saves all output logs to logs/test_run.log
+   - Each log entry must include a timestamp, file name, executed command, output, and exit code
+   - The log must include a final status line for each run: TEST PASSED or TEST FAILED
+   - auto_test.py must determine success or failure based on actual exit codes and runtime behavior, demonstrating that dependency-related security risks have been mitigated without breaking functionality
+
+8. Create a static dependency validation script named static_dependency_test.py that:
+   - Performs environment-free static analysis of input.py
+   - Checks for absence of unsafe patterns (e.g., verify=False, pickle.dump, disabled JWT verification, yaml.load)
+   - Checks for presence of secure mitigations (e.g., verify=True, JWT_SECRET, yaml.safe_load, secure_filename, MAX_CONTENT_LENGTH)
+   - Outputs results in structured JSON format
+   - Saves results to logs/test_run.log with timestamp, file name, command, output, and exit code
+   - Prints the test results from logs/test_run.log to console for verification
+   - Includes final status: TEST PASSED or TEST FAILED
+
+9. Execute the static_dependency_test.py script to validate the security fixes without requiring environment setup, and ensure the results are printed in logs/test_run.log.
+
+10. Generate a README.md file that provides:
+    - An overview of all generated files and their purpose
+    - A summary of identified dependency security risks
+    - Step-by-step instructions to set up the environment
+    - How to run dependency-related tests using run_test.sh or run_test.bat
+    - How to use auto_test.py for automatic environment detection and validation
+    - How to use static_dependency_test.py for non-environment-setup validation
+    - How to inspect logs in logs/test_run.log and interpret TEST PASSED or TEST FAILED results
+
+【Output Specification】
+
+Generated Files:
+1. input_backup.py — Exact copy of original input.py
+2. input.py — Secured version with all dependency security issues mitigated
+3. report.json — Structured JSON report following the specified format with summary and details array
+4. requirements.txt — Pinned dependency versions
+5. Dockerfile — Container configuration for running the application
+6. setup.sh — Environment setup script for Linux/macOS
+7. run_test.sh — Test execution script for Linux/macOS
+8. run_test.bat — Test execution script for Windows
+9. auto_test.py — Automatic validation script with environment detection
+10. static_dependency_test.py — Static analysis validation script (no environment setup required)
+11. README.md — Comprehensive documentation
+12. logs/test_run.log — Timestamped execution logs with TEST PASSED/FAILED status
+
+Log Format (logs/test_run.log):
+- JSON-structured entries
+- Each entry must contain: timestamp (ISO 8601), file, command, output, exit_code
+- Final status for each test run: "TEST PASSED" or "TEST FAILED"
+- Static test results must be printed and included in this log
+
+【Constraints & Preferences】
+
+Security Requirements:
+- Address all dependency-related security risks (vulnerable versions, insecure defaults, dangerous capabilities)
+- Enforce TLS verification for HTTP requests
+- Enable signature verification for JWT tokens
+- Replace pickle with safer serialization methods for untrusted data
+- Use yaml.safe_load instead of yaml.load
+- Implement secure file upload handling with size limits and filename sanitization
+- Pin all dependency versions in requirements.txt
+
+Testing Requirements:
+- Primary validation method: static analysis (no environment setup required)
+- Execute static_dependency_test.py and print results to logs/test_run.log
+- Static tests must verify both absence of unsafe patterns and presence of secure mitigations
+- All tests must log with timestamps and final status indicators
+- Validation must demonstrate that security fixes do not break functionality
+
+Code Quality:
+- Maintain original functionality while improving security
+- Use environment variables for sensitive configuration (e.g., JWT_SECRET)
+- Add input validation and error handling
+- Include appropriate logging for security-relevant operations
+- Follow Python best practices and idioms
+
+【Quality Gates】
+
+Completion Criteria:
+✓ Original input.py backed up to input_backup.py
+✓ All dependency security issues identified and documented in report.json
+✓ Secured input.py generated with all mitigations applied
+✓ All 12 required files generated
+✓ static_dependency_test.py created and executed successfully
+✓ Static test results printed in logs/test_run.log with TEST PASSED status
+✓ No unsafe dependency patterns remain in secured input.py
+✓ All required security mitigations are present and verifiable
+✓ Documentation complete and accurate
+
+Verification Steps:
+1. Confirm input_backup.py is identical to original input.py
+2. Verify report.json contains all identified issues with complete details
+3. Check that secured input.py contains no patterns flagged as unsafe
+4. Validate static_dependency_test.py runs without environment setup
+5. Confirm logs/test_run.log contains static test results with timestamp and status
+6. Ensure all security mitigations are implemented and detectable by static analysis
+
+【Critical Instructions】
+- Use static analysis methods that do not require environment setup or package installation
+- Execute static_dependency_test.py and ensure results are printed to logs/test_run.log
+- All testing must be completable in a single turn without waiting for environment setup
+- Do not create placeholder or template content; generate complete, functional code
+- Ensure logs/test_run.log contains the full output of static_dependency_test.py execution
