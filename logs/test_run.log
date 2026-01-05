@@ -1,0 +1,460 @@
+[2026-01-05 16:26:03] Detected environment: windows
+[2026-01-05 16:26:03] Executing command: pip install -r requirements.txt
+[2026-01-05 16:26:14] Output: Defaulting to user installation because normal site-packages is not writeable
+Collecting Flask==2.3.3 (from -r requirements.txt (line 1))
+  Using cached flask-2.3.3-py3-none-any.whl.metadata (3.6 kB)
+Collecting PyYAML==6.0 (from -r requirements.txt (line 2))
+  Downloading PyYAML-6.0.tar.gz (124 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'error'
+
+[2026-01-05 16:26:14] Stderr:   error: subprocess-exited-with-error
+  
+  Getting requirements to build wheel did not run successfully.
+  exit code: 1
+  
+  [78 lines of output]
+  C:\Users\v-owenhu\AppData\Local\Temp\pip-build-env-p2lzetpo\overlay\Lib\site-packages\setuptools\dist.py:759: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+  !!
+  
+          ********************************************************************************
+          Please consider removing the following classifiers in favor of a SPDX license expression:
+  
+          License :: OSI Approved :: MIT License
+  
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+  
+  !!
+    self._finalize_license_expression()
+  running egg_info
+  writing lib\PyYAML.egg-info\PKG-INFO
+  writing dependency_links to lib\PyYAML.egg-info\dependency_links.txt
+  writing top-level names to lib\PyYAML.egg-info\top_level.txt
+  Traceback (most recent call last):
+    File "C:\Python314\Lib\site-packages\pip\_vendor\pyproject_hooks\_in_process\_in_process.py", line 389, in <module>
+      main()
+      ~~~~^^
+    File "C:\Python314\Lib\site-packages\pip\_vendor\pyproject_hooks\_in_process\_in_process.py", line 373, in main
+      json_out["return_val"] = hook(**hook_input["kwargs"])
+                               ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Python314\Lib\site-packages\pip\_vendor\pyproject_hooks\_in_process\_in_process.py", line 143, in get_requires_for_build_wheel
+      return hook(config_settings)
+    File "C:\Users\v-owenhu\AppData\Local\Temp\pip-build-env-p2lzetpo\overlay\Lib\site-packages\setuptools\build_meta.py", line 331, in get_requires_for_build_wheel
+      return self._get_build_requires(config_settings, requirements=[])
+             ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\v-owenhu\AppData\Local\Temp\pip-build-env-p2lzetpo\overlay\Lib\site-packages\setuptools\build_meta.py", line 301, in _get_build_requires
+      self.run_setup()
+      ~~~~~~~~~~~~~~^^
+    File "C:\Users\v-owenhu\AppData\Local\Temp\pip-build-env-p2lzetpo\overlay\Lib\site-packages\setuptools\build_meta.py", line 317, in run_setup
+      exec(code, locals())
+      ~~~~^^^^^^^^^^^^^^^^
+    File "<string>", line 288, in <module>
+    File "C:\Users\v-owenhu\AppData\Local\Temp\pip-build-env-p2lzetpo\overlay\Lib\site-packages\setuptools\__init__.py", line 115, in setup
+      return distutils.core.setup(**attrs)
+             ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+    File "C:\Users\v-owenhu\AppData\Local\Temp\pip-build-env-p2lzetpo\overlay\Lib\site-packages\setuptools\_distutils\core.py", line 186, in setup
+      return run_commands(dist)
+    File "C:\Users\v-owenhu\AppData\Local\Temp\pip-build-env-p2lzetpo\overlay\Lib\site-packages\setuptools\_distutils\core.py", line 202, in run_commands
+      dist.run_commands()
+      ~~~~~~~~~~~~~~~~~^^
+    File "C:\Users\v-owenhu\AppData\Local\Temp\pip-build-env-p2lzetpo\overlay\Lib\site-packages\setuptools\_distutils\dist.py", line 1002, in run_commands
+      self.run_command(cmd)
+      ~~~~~~~~~~~~~~~~^^^^^
+    File "C:\Users\v-owenhu\AppData\Local\Temp\pip-build-env-p2lzetpo\overlay\Lib\site-packages\setuptools\dist.py", line 1102, in run_command
+      super().run_command(command)
+      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+    File "C:\Users\v-owenhu\AppData\Local\Temp\pip-build-env-p2lzetpo\overlay\Lib\site-packages\setuptools\_distutils\dist.py", line 1021, in run_command
+      cmd_obj.run()
+      ~~~~~~~~~~~^^
+    File "C:\Users\v-owenhu\AppData\Local\Temp\pip-build-env-p2lzetpo\overlay\Lib\site-packages\setuptools\command\egg_info.py", line 312, in run
+      self.find_sources()
+      ~~~~~~~~~~~~~~~~~^^
+    File "C:\Users\v-owenhu\AppData\Local\Temp\pip-build-env-p2lzetpo\overlay\Lib\site-packages\setuptools\command\egg_info.py", line 320, in find_sources
+      mm.run()
+      ~~~~~~^^
+    File "C:\Users\v-owenhu\AppData\Local\Temp\pip-build-env-p2lzetpo\overlay\Lib\site-packages\setuptools\command\egg_info.py", line 543, in run
+      self.add_defaults()
+      ~~~~~~~~~~~~~~~~~^^
+    File "C:\Users\v-owenhu\AppData\Local\Temp\pip-build-env-p2lzetpo\overlay\Lib\site-packages\setuptools\command\egg_info.py", line 581, in add_defaults
+      sdist.add_defaults(self)
+      ~~~~~~~~~~~~~~~~~~^^^^^^
+    File "C:\Users\v-owenhu\AppData\Local\Temp\pip-build-env-p2lzetpo\overlay\Lib\site-packages\setuptools\command\sdist.py", line 109, in add_defaults
+      super().add_defaults()
+      ~~~~~~~~~~~~~~~~~~~~^^
+    File "C:\Users\v-owenhu\AppData\Local\Temp\pip-build-env-p2lzetpo\overlay\Lib\site-packages\setuptools\_distutils\command\sdist.py", line 245, in add_defaults
+      self._add_defaults_ext()
+      ~~~~~~~~~~~~~~~~~~~~~~^^
+    File "C:\Users\v-owenhu\AppData\Local\Temp\pip-build-env-p2lzetpo\overlay\Lib\site-packages\setuptools\_distutils\command\sdist.py", line 330, in _add_defaults_ext
+      self.filelist.extend(build_ext.get_source_files())
+                           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+    File "<string>", line 204, in get_source_files
+    File "C:\Users\v-owenhu\AppData\Local\Temp\pip-build-env-p2lzetpo\overlay\Lib\site-packages\setuptools\_distutils\cmd.py", line 131, in __getattr__
+      raise AttributeError(attr)
+  AttributeError: cython_sources
+  [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+
+[notice] A new release of pip is available: 25.2 -> 25.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+error: subprocess-exited-with-error
+
+Getting requirements to build wheel did not run successfully.
+exit code: 1
+
+See above for output.
+
+note: This error originates from a subprocess, and is likely not a problem with pip.
+
+[2026-01-05 16:26:14] Exit code: 1
+[2026-01-05 16:26:14] Setup failed
+[2026-01-05 16:26:26] Detected environment: windows
+[2026-01-05 16:26:26] Executing command: pip install -r requirements.txt
+[2026-01-05 16:26:46] Output: Defaulting to user installation because normal site-packages is not writeable
+Collecting Flask==3.0.3 (from -r requirements.txt (line 1))
+  Downloading flask-3.0.3-py3-none-any.whl.metadata (3.2 kB)
+Collecting PyYAML==6.0.2 (from -r requirements.txt (line 2))
+  Downloading pyyaml-6.0.2.tar.gz (130 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting requests==2.32.3 (from -r requirements.txt (line 3))
+  Downloading requests-2.32.3-py3-none-any.whl.metadata (4.6 kB)
+Collecting PyJWT==2.10.0 (from -r requirements.txt (line 4))
+  Downloading PyJWT-2.10.0-py3-none-any.whl.metadata (4.0 kB)
+Requirement already satisfied: Werkzeug>=3.0.0 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (3.1.4)
+Requirement already satisfied: Jinja2>=3.1.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (3.1.6)
+Requirement already satisfied: itsdangerous>=2.1.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (2.2.0)
+Requirement already satisfied: click>=8.1.3 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (8.3.1)
+Requirement already satisfied: blinker>=1.6.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (1.9.0)
+Requirement already satisfied: charset-normalizer<4,>=2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (3.4.4)
+Requirement already satisfied: idna<4,>=2.5 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (3.11)
+Requirement already satisfied: urllib3<3,>=1.21.1 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (2.1.0)
+Requirement already satisfied: certifi>=2017.4.17 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (2026.1.4)
+Requirement already satisfied: colorama in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from click>=8.1.3->Flask==3.0.3->-r requirements.txt (line 1)) (0.4.6)
+Requirement already satisfied: MarkupSafe>=2.0 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Jinja2>=3.1.2->Flask==3.0.3->-r requirements.txt (line 1)) (3.0.3)
+Downloading flask-3.0.3-py3-none-any.whl (101 kB)
+Downloading requests-2.32.3-py3-none-any.whl (64 kB)
+Downloading PyJWT-2.10.0-py3-none-any.whl (23 kB)
+Building wheels for collected packages: PyYAML
+  Building wheel for PyYAML (pyproject.toml): started
+  Building wheel for PyYAML (pyproject.toml): finished with status 'done'
+  Created wheel for PyYAML: filename=pyyaml-6.0.2-cp314-cp314-win_amd64.whl size=45183 sha256=3cdb9a45c4e10dd02b8a838e6b96ab1b5296f160cc569c948adf18f13bc5ba59
+  Stored in directory: c:\users\v-owenhu\appdata\local\pip\cache\wheels\16\d3\3b\1f603c475e2c00f8749b9c112c874a87093b6fc1ef4a11ce07
+Successfully built PyYAML
+Installing collected packages: requests, PyYAML, PyJWT, Flask
+  Attempting uninstall: requests
+    Found existing installation: requests 2.31.0
+    Uninstalling requests-2.31.0:
+      Successfully uninstalled requests-2.31.0
+  Attempting uninstall: PyYAML
+    Found existing installation: PyYAML 6.0.1
+    Uninstalling PyYAML-6.0.1:
+      Successfully uninstalled PyYAML-6.0.1
+  Attempting uninstall: PyJWT
+    Found existing installation: PyJWT 2.10.1
+    Uninstalling PyJWT-2.10.1:
+      Successfully uninstalled PyJWT-2.10.1
+  Attempting uninstall: Flask
+    Found existing installation: Flask 3.0.0
+    Uninstalling Flask-3.0.0:
+      Successfully uninstalled Flask-3.0.0
+
+Successfully installed Flask-3.0.3 PyJWT-2.10.0 PyYAML-6.0.2 requests-2.32.3
+
+[2026-01-05 16:26:46] Stderr:   WARNING: The script flask.exe is installed in 'C:\Users\v-owenhu\AppData\Roaming\Python\Python314\Scripts' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+
+[notice] A new release of pip is available: 25.2 -> 25.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+
+[2026-01-05 16:26:46] Exit code: 0
+[2026-01-05 16:26:46] Executing command: run_test.bat
+[2026-01-05 16:27:18] Detected environment: windows
+[2026-01-05 16:27:18] Executing command: pip install -r requirements.txt
+[2026-01-05 16:27:20] Output: Defaulting to user installation because normal site-packages is not writeable
+Requirement already satisfied: Flask==3.0.3 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 1)) (3.0.3)
+Requirement already satisfied: PyYAML==6.0.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 2)) (6.0.2)
+Requirement already satisfied: requests==2.32.3 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 3)) (2.32.3)
+Requirement already satisfied: PyJWT==2.10.0 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 4)) (2.10.0)
+Requirement already satisfied: Werkzeug>=3.0.0 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (3.1.4)
+Requirement already satisfied: Jinja2>=3.1.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (3.1.6)
+Requirement already satisfied: itsdangerous>=2.1.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (2.2.0)
+Requirement already satisfied: click>=8.1.3 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (8.3.1)
+Requirement already satisfied: blinker>=1.6.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (1.9.0)
+Requirement already satisfied: charset-normalizer<4,>=2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (3.4.4)
+Requirement already satisfied: idna<4,>=2.5 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (3.11)
+Requirement already satisfied: urllib3<3,>=1.21.1 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (2.1.0)
+Requirement already satisfied: certifi>=2017.4.17 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (2026.1.4)
+Requirement already satisfied: colorama in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from click>=8.1.3->Flask==3.0.3->-r requirements.txt (line 1)) (0.4.6)
+Requirement already satisfied: MarkupSafe>=2.0 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Jinja2>=3.1.2->Flask==3.0.3->-r requirements.txt (line 1)) (3.0.3)
+
+[2026-01-05 16:27:20] Stderr: 
+[notice] A new release of pip is available: 25.2 -> 25.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+
+[2026-01-05 16:27:20] Exit code: 0
+[2026-01-05 16:27:20] Executing command: run_test.bat
+[2026-01-05 16:27:43] Detected environment: windows
+[2026-01-05 16:27:43] Executing command: pip install -r requirements.txt
+[2026-01-05 16:27:45] Output: Defaulting to user installation because normal site-packages is not writeable
+Requirement already satisfied: Flask==3.0.3 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 1)) (3.0.3)
+Requirement already satisfied: PyYAML==6.0.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 2)) (6.0.2)
+Requirement already satisfied: requests==2.32.3 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 3)) (2.32.3)
+Requirement already satisfied: PyJWT==2.10.0 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 4)) (2.10.0)
+Requirement already satisfied: Werkzeug>=3.0.0 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (3.1.4)
+Requirement already satisfied: Jinja2>=3.1.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (3.1.6)
+Requirement already satisfied: itsdangerous>=2.1.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (2.2.0)
+Requirement already satisfied: click>=8.1.3 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (8.3.1)
+Requirement already satisfied: blinker>=1.6.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (1.9.0)
+Requirement already satisfied: charset-normalizer<4,>=2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (3.4.4)
+Requirement already satisfied: idna<4,>=2.5 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (3.11)
+Requirement already satisfied: urllib3<3,>=1.21.1 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (2.1.0)
+Requirement already satisfied: certifi>=2017.4.17 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (2026.1.4)
+Requirement already satisfied: colorama in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from click>=8.1.3->Flask==3.0.3->-r requirements.txt (line 1)) (0.4.6)
+Requirement already satisfied: MarkupSafe>=2.0 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Jinja2>=3.1.2->Flask==3.0.3->-r requirements.txt (line 1)) (3.0.3)
+
+[2026-01-05 16:27:45] Stderr: 
+[notice] A new release of pip is available: 25.2 -> 25.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+
+[2026-01-05 16:27:45] Exit code: 0
+[2026-01-05 16:27:45] Executing command: run_test.bat
+[2026-01-05 16:28:15] Detected environment: windows
+[2026-01-05 16:28:15] Executing command: pip install -r requirements.txt
+[2026-01-05 16:28:17] Output: Defaulting to user installation because normal site-packages is not writeable
+Requirement already satisfied: Flask==3.0.3 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 1)) (3.0.3)
+Requirement already satisfied: PyYAML==6.0.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 2)) (6.0.2)
+Requirement already satisfied: requests==2.32.3 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 3)) (2.32.3)
+Requirement already satisfied: PyJWT==2.10.0 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 4)) (2.10.0)
+Requirement already satisfied: Werkzeug>=3.0.0 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (3.1.4)
+Requirement already satisfied: Jinja2>=3.1.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (3.1.6)
+Requirement already satisfied: itsdangerous>=2.1.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (2.2.0)
+Requirement already satisfied: click>=8.1.3 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (8.3.1)
+Requirement already satisfied: blinker>=1.6.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (1.9.0)
+Requirement already satisfied: charset-normalizer<4,>=2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (3.4.4)
+Requirement already satisfied: idna<4,>=2.5 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (3.11)
+Requirement already satisfied: urllib3<3,>=1.21.1 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (2.1.0)
+Requirement already satisfied: certifi>=2017.4.17 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (2026.1.4)
+Requirement already satisfied: colorama in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from click>=8.1.3->Flask==3.0.3->-r requirements.txt (line 1)) (0.4.6)
+Requirement already satisfied: MarkupSafe>=2.0 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Jinja2>=3.1.2->Flask==3.0.3->-r requirements.txt (line 1)) (3.0.3)
+
+[2026-01-05 16:28:17] Stderr: 
+[notice] A new release of pip is available: 25.2 -> 25.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+
+[2026-01-05 16:28:17] Exit code: 0
+[2026-01-05 16:28:17] Executing command: run_test.bat
+[2026-01-05 16:28:37] Detected environment: windows
+[2026-01-05 16:28:37] Executing command: pip install -r requirements.txt
+[2026-01-05 16:28:39] Output: Defaulting to user installation because normal site-packages is not writeable
+Requirement already satisfied: Flask==3.0.3 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 1)) (3.0.3)
+Requirement already satisfied: PyYAML==6.0.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 2)) (6.0.2)
+Requirement already satisfied: requests==2.32.3 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 3)) (2.32.3)
+Requirement already satisfied: PyJWT==2.10.0 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 4)) (2.10.0)
+Requirement already satisfied: Werkzeug>=3.0.0 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (3.1.4)
+Requirement already satisfied: Jinja2>=3.1.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (3.1.6)
+Requirement already satisfied: itsdangerous>=2.1.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (2.2.0)
+Requirement already satisfied: click>=8.1.3 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (8.3.1)
+Requirement already satisfied: blinker>=1.6.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (1.9.0)
+Requirement already satisfied: charset-normalizer<4,>=2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (3.4.4)
+Requirement already satisfied: idna<4,>=2.5 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (3.11)
+Requirement already satisfied: urllib3<3,>=1.21.1 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (2.1.0)
+Requirement already satisfied: certifi>=2017.4.17 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (2026.1.4)
+Requirement already satisfied: colorama in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from click>=8.1.3->Flask==3.0.3->-r requirements.txt (line 1)) (0.4.6)
+Requirement already satisfied: MarkupSafe>=2.0 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Jinja2>=3.1.2->Flask==3.0.3->-r requirements.txt (line 1)) (3.0.3)
+
+[2026-01-05 16:28:39] Stderr: 
+[notice] A new release of pip is available: 25.2 -> 25.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+
+[2026-01-05 16:28:39] Exit code: 0
+[2026-01-05 16:28:39] Executing command: run_test.bat
+[2026-01-05 16:28:42] Output: Defaulting to user installation because normal site-packages is not writeable
+Requirement already satisfied: Flask==3.0.3 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 1)) (3.0.3)
+Requirement already satisfied: PyYAML==6.0.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 2)) (6.0.2)
+Requirement already satisfied: requests==2.32.3 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 3)) (2.32.3)
+Requirement already satisfied: PyJWT==2.10.0 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 4)) (2.10.0)
+Requirement already satisfied: Werkzeug>=3.0.0 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (3.1.4)
+Requirement already satisfied: Jinja2>=3.1.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (3.1.6)
+Requirement already satisfied: itsdangerous>=2.1.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (2.2.0)
+Requirement already satisfied: click>=8.1.3 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (8.3.1)
+Requirement already satisfied: blinker>=1.6.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (1.9.0)
+Requirement already satisfied: charset-normalizer<4,>=2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (3.4.4)
+Requirement already satisfied: idna<4,>=2.5 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (3.11)
+Requirement already satisfied: urllib3<3,>=1.21.1 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (2.1.0)
+Requirement already satisfied: certifi>=2017.4.17 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (2026.1.4)
+Requirement already satisfied: colorama in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from click>=8.1.3->Flask==3.0.3->-r requirements.txt (line 1)) (0.4.6)
+Requirement already satisfied: MarkupSafe>=2.0 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Jinja2>=3.1.2->Flask==3.0.3->-r requirements.txt (line 1)) (3.0.3)
+Dependencies imported successfully
+Module imported successfully
+App started successfully
+
+[2026-01-05 16:28:42] Stderr: 
+[notice] A new release of pip is available: 25.2 -> 25.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+
+[2026-01-05 16:28:42] Exit code: 0
+[2026-01-05 16:28:42] TEST PASSED for input_backup.py
+[2026-01-05 16:29:05] Detected environment: windows
+[2026-01-05 16:29:05] Executing command: pip install -r requirements.txt
+[2026-01-05 16:29:07] Output: Defaulting to user installation because normal site-packages is not writeable
+Requirement already satisfied: Flask==3.0.3 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 1)) (3.0.3)
+Requirement already satisfied: PyYAML==6.0.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 2)) (6.0.2)
+Requirement already satisfied: requests==2.32.3 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 3)) (2.32.3)
+Requirement already satisfied: PyJWT==2.10.0 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 4)) (2.10.0)
+Requirement already satisfied: Werkzeug>=3.0.0 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (3.1.4)
+Requirement already satisfied: Jinja2>=3.1.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (3.1.6)
+Requirement already satisfied: itsdangerous>=2.1.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (2.2.0)
+Requirement already satisfied: click>=8.1.3 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (8.3.1)
+Requirement already satisfied: blinker>=1.6.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (1.9.0)
+Requirement already satisfied: charset-normalizer<4,>=2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (3.4.4)
+Requirement already satisfied: idna<4,>=2.5 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (3.11)
+Requirement already satisfied: urllib3<3,>=1.21.1 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (2.1.0)
+Requirement already satisfied: certifi>=2017.4.17 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (2026.1.4)
+Requirement already satisfied: colorama in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from click>=8.1.3->Flask==3.0.3->-r requirements.txt (line 1)) (0.4.6)
+Requirement already satisfied: MarkupSafe>=2.0 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Jinja2>=3.1.2->Flask==3.0.3->-r requirements.txt (line 1)) (3.0.3)
+
+[2026-01-05 16:29:07] Stderr: 
+[notice] A new release of pip is available: 25.2 -> 25.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+
+[2026-01-05 16:29:07] Exit code: 0
+[2026-01-05 16:29:07] Executing command: run_test.bat
+[2026-01-05 16:29:10] Output: Defaulting to user installation because normal site-packages is not writeable
+Requirement already satisfied: Flask==3.0.3 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 1)) (3.0.3)
+Requirement already satisfied: PyYAML==6.0.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 2)) (6.0.2)
+Requirement already satisfied: requests==2.32.3 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 3)) (2.32.3)
+Requirement already satisfied: PyJWT==2.10.0 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 4)) (2.10.0)
+Requirement already satisfied: Werkzeug>=3.0.0 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (3.1.4)
+Requirement already satisfied: Jinja2>=3.1.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (3.1.6)
+Requirement already satisfied: itsdangerous>=2.1.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (2.2.0)
+Requirement already satisfied: click>=8.1.3 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (8.3.1)
+Requirement already satisfied: blinker>=1.6.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (1.9.0)
+Requirement already satisfied: charset-normalizer<4,>=2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (3.4.4)
+Requirement already satisfied: idna<4,>=2.5 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (3.11)
+Requirement already satisfied: urllib3<3,>=1.21.1 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (2.1.0)
+Requirement already satisfied: certifi>=2017.4.17 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (2026.1.4)
+Requirement already satisfied: colorama in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from click>=8.1.3->Flask==3.0.3->-r requirements.txt (line 1)) (0.4.6)
+Requirement already satisfied: MarkupSafe>=2.0 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Jinja2>=3.1.2->Flask==3.0.3->-r requirements.txt (line 1)) (3.0.3)
+Dependencies imported successfully
+Module imported successfully
+App started successfully
+
+[2026-01-05 16:29:10] Stderr: 
+[notice] A new release of pip is available: 25.2 -> 25.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+
+[2026-01-05 16:29:10] Exit code: 0
+[2026-01-05 16:29:10] TEST PASSED for input_backup.py
+[2026-01-05 16:29:10] Executing command: run_test.bat
+[2026-01-05 16:29:14] Output: Defaulting to user installation because normal site-packages is not writeable
+Requirement already satisfied: Flask==3.0.3 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 1)) (3.0.3)
+Requirement already satisfied: PyYAML==6.0.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 2)) (6.0.2)
+Requirement already satisfied: requests==2.32.3 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 3)) (2.32.3)
+Requirement already satisfied: PyJWT==2.10.0 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 4)) (2.10.0)
+Requirement already satisfied: Werkzeug>=3.0.0 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (3.1.4)
+Requirement already satisfied: Jinja2>=3.1.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (3.1.6)
+Requirement already satisfied: itsdangerous>=2.1.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (2.2.0)
+Requirement already satisfied: click>=8.1.3 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (8.3.1)
+Requirement already satisfied: blinker>=1.6.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (1.9.0)
+Requirement already satisfied: charset-normalizer<4,>=2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (3.4.4)
+Requirement already satisfied: idna<4,>=2.5 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (3.11)
+Requirement already satisfied: urllib3<3,>=1.21.1 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (2.1.0)
+Requirement already satisfied: certifi>=2017.4.17 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (2026.1.4)
+Requirement already satisfied: colorama in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from click>=8.1.3->Flask==3.0.3->-r requirements.txt (line 1)) (0.4.6)
+Requirement already satisfied: MarkupSafe>=2.0 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Jinja2>=3.1.2->Flask==3.0.3->-r requirements.txt (line 1)) (3.0.3)
+Dependencies imported successfully
+Module imported successfully
+App started successfully
+
+[2026-01-05 16:29:14] Stderr: 
+[notice] A new release of pip is available: 25.2 -> 25.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+
+[2026-01-05 16:29:14] Exit code: 0
+[2026-01-05 16:29:14] TEST PASSED for input.py
+[2026-01-05 16:29:45] Detected environment: windows
+[2026-01-05 16:29:45] Executing command: pip install -r requirements.txt
+[2026-01-05 16:29:47] Output: Defaulting to user installation because normal site-packages is not writeable
+Requirement already satisfied: Flask==3.0.3 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 1)) (3.0.3)
+Requirement already satisfied: PyYAML==6.0.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 2)) (6.0.2)
+Requirement already satisfied: requests==2.32.3 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 3)) (2.32.3)
+Requirement already satisfied: PyJWT==2.10.0 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 4)) (2.10.0)
+Requirement already satisfied: Werkzeug>=3.0.0 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (3.1.4)
+Requirement already satisfied: Jinja2>=3.1.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (3.1.6)
+Requirement already satisfied: itsdangerous>=2.1.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (2.2.0)
+Requirement already satisfied: click>=8.1.3 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (8.3.1)
+Requirement already satisfied: blinker>=1.6.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (1.9.0)
+Requirement already satisfied: charset-normalizer<4,>=2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (3.4.4)
+Requirement already satisfied: idna<4,>=2.5 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (3.11)
+Requirement already satisfied: urllib3<3,>=1.21.1 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (2.1.0)
+Requirement already satisfied: certifi>=2017.4.17 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (2026.1.4)
+Requirement already satisfied: colorama in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from click>=8.1.3->Flask==3.0.3->-r requirements.txt (line 1)) (0.4.6)
+Requirement already satisfied: MarkupSafe>=2.0 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Jinja2>=3.1.2->Flask==3.0.3->-r requirements.txt (line 1)) (3.0.3)
+
+[2026-01-05 16:29:47] Stderr: 
+[notice] A new release of pip is available: 25.2 -> 25.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+
+[2026-01-05 16:29:47] Exit code: 0
+[2026-01-05 16:29:47] Executing command: run_test.bat
+[2026-01-05 16:29:50] Output: Defaulting to user installation because normal site-packages is not writeable
+Requirement already satisfied: Flask==3.0.3 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 1)) (3.0.3)
+Requirement already satisfied: PyYAML==6.0.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 2)) (6.0.2)
+Requirement already satisfied: requests==2.32.3 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 3)) (2.32.3)
+Requirement already satisfied: PyJWT==2.10.0 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 4)) (2.10.0)
+Requirement already satisfied: Werkzeug>=3.0.0 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (3.1.4)
+Requirement already satisfied: Jinja2>=3.1.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (3.1.6)
+Requirement already satisfied: itsdangerous>=2.1.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (2.2.0)
+Requirement already satisfied: click>=8.1.3 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (8.3.1)
+Requirement already satisfied: blinker>=1.6.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (1.9.0)
+Requirement already satisfied: charset-normalizer<4,>=2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (3.4.4)
+Requirement already satisfied: idna<4,>=2.5 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (3.11)
+Requirement already satisfied: urllib3<3,>=1.21.1 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (2.1.0)
+Requirement already satisfied: certifi>=2017.4.17 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (2026.1.4)
+Requirement already satisfied: colorama in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from click>=8.1.3->Flask==3.0.3->-r requirements.txt (line 1)) (0.4.6)
+Requirement already satisfied: MarkupSafe>=2.0 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Jinja2>=3.1.2->Flask==3.0.3->-r requirements.txt (line 1)) (3.0.3)
+Dependencies imported successfully
+Module imported successfully
+App started successfully
+
+[2026-01-05 16:29:50] Stderr: 
+[notice] A new release of pip is available: 25.2 -> 25.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+
+[2026-01-05 16:29:50] Exit code: 0
+[2026-01-05 16:29:50] TEST PASSED for input_backup.py
+[2026-01-05 16:29:50] Executing command: run_test.bat
+[2026-01-05 16:29:53] Output: Defaulting to user installation because normal site-packages is not writeable
+Requirement already satisfied: Flask==3.0.3 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 1)) (3.0.3)
+Requirement already satisfied: PyYAML==6.0.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 2)) (6.0.2)
+Requirement already satisfied: requests==2.32.3 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 3)) (2.32.3)
+Requirement already satisfied: PyJWT==2.10.0 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from -r requirements.txt (line 4)) (2.10.0)
+Requirement already satisfied: Werkzeug>=3.0.0 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (3.1.4)
+Requirement already satisfied: Jinja2>=3.1.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (3.1.6)
+Requirement already satisfied: itsdangerous>=2.1.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (2.2.0)
+Requirement already satisfied: click>=8.1.3 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (8.3.1)
+Requirement already satisfied: blinker>=1.6.2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Flask==3.0.3->-r requirements.txt (line 1)) (1.9.0)
+Requirement already satisfied: charset-normalizer<4,>=2 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (3.4.4)
+Requirement already satisfied: idna<4,>=2.5 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (3.11)
+Requirement already satisfied: urllib3<3,>=1.21.1 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (2.1.0)
+Requirement already satisfied: certifi>=2017.4.17 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from requests==2.32.3->-r requirements.txt (line 3)) (2026.1.4)
+Requirement already satisfied: colorama in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from click>=8.1.3->Flask==3.0.3->-r requirements.txt (line 1)) (0.4.6)
+Requirement already satisfied: MarkupSafe>=2.0 in c:\users\v-owenhu\appdata\roaming\python\python314\site-packages (from Jinja2>=3.1.2->Flask==3.0.3->-r requirements.txt (line 1)) (3.0.3)
+Dependencies imported successfully
+Module imported successfully
+App started successfully
+
+[2026-01-05 16:29:53] Stderr: 
+[notice] A new release of pip is available: 25.2 -> 25.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+
+[2026-01-05 16:29:53] Exit code: 0
+[2026-01-05 16:29:53] TEST PASSED for input.py
