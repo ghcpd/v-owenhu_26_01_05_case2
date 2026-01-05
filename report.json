@@ -1,0 +1,55 @@
+{
+  "summary": {
+    "total_dependency_issues": 4,
+    "critical": 1,
+    "high": 2,
+    "medium": 1,
+    "low": 0
+  },
+  "details": [
+    {
+      "id": 1,
+      "file": "input.py",
+      "dependency": "PyYAML",
+      "version": "unknown",
+      "line_numbers": [9],
+      "risk_explanation": "Using yaml.load with FullLoader can still execute arbitrary code if the YAML contains malicious content. Although FullLoader is safer than the default, yaml.safe_load is recommended for untrusted input to prevent deserialization attacks.",
+      "mitigation_strategy": "Replaced yaml.load with yaml.safe_load to prevent code execution from malicious YAML.",
+      "original_usage": "yaml.load(f, Loader=yaml.FullLoader)",
+      "updated_usage": "yaml.safe_load(f)"
+    },
+    {
+      "id": 2,
+      "file": "input.py",
+      "dependency": "requests",
+      "version": "unknown",
+      "line_numbers": [12],
+      "risk_explanation": "Disabling SSL verification with verify=False allows man-in-the-middle attacks, where an attacker can intercept and modify the data being fetched from the URL.",
+      "mitigation_strategy": "Removed verify=False to enable SSL verification by default, ensuring secure HTTPS connections.",
+      "original_usage": "requests.get(url, verify=False)",
+      "updated_usage": "requests.get(url)"
+    },
+    {
+      "id": 3,
+      "file": "input.py",
+      "dependency": "PyJWT",
+      "version": "unknown",
+      "line_numbers": [15],
+      "risk_explanation": "Disabling signature verification with verify_signature=False allows attackers to tamper with JWT tokens without detection, potentially leading to unauthorized access or privilege escalation.",
+      "mitigation_strategy": "Enabled signature verification by providing a secret key and specifying algorithms, ensuring token integrity.",
+      "original_usage": "jwt.decode(token, options={\"verify_signature\": False})",
+      "updated_usage": "jwt.decode(token, secret_key, algorithms=[\"HS256\"])"
+    },
+    {
+      "id": 4,
+      "file": "input.py",
+      "dependency": "pickle (built-in)",
+      "version": "N/A",
+      "line_numbers": [21],
+      "risk_explanation": "Pickle can execute arbitrary code during deserialization, leading to remote code execution if untrusted data is loaded. In the upload endpoint, user-provided data is cached, posing a risk if later deserialized.",
+      "mitigation_strategy": "Replaced pickle with JSON and base64 encoding for bytes, eliminating the risk of code execution while maintaining functionality.",
+      "original_usage": "pickle.dump(obj, f)",
+      "updated_usage": "json.dump(encoded_obj, f) with base64 for bytes"
+    }
+  ]
+}
